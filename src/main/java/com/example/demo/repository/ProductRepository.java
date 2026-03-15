@@ -28,7 +28,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     //    ORDER BY id ASC
     //    LIMIT 20; -- This is added automatically!
 
-    @Query("SELECT p from Product where p.category = :category and p.id > :lastId ORDER BY p.id ASC")
+    @Query("SELECT p FROM Product p WHERE p.category = :category AND p.id > :lastId ORDER BY p.id ASC")
     List<Product> findByCategoryWithKeyset(String category, Long lastId, Pageable pageable);
 
     // When you return Page<Product>, Spring Data assumes you want to build a pagination UI that looks like this:
