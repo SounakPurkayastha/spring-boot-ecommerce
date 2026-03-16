@@ -25,9 +25,24 @@ public class ProductService {
 
         List<ProductDTO> dtos = productList.stream().map(p -> new ProductDTO(p.getId(), p.getName(), p.getPrice(), p.getCategory())).toList(); // returns Stream without toList()
 
-        Long nextId = productList.isEmpty() ? null : productList.get(productList.size() - 1).getId();
+        Long nextId = productList.isEmpty() ? null : productList.get(productList.size() - 1).getId();   // p.id > :lastId (strictly greater than)
 
         return new ProductResponse(dtos, nextId);
+    }
+
+    public ProductDTO saveProduct(ProductDTO productDTO) {
+        Product product = new Product();
+        product.setPrice(productDTO.price());
+        product.setName(productDTO.name());
+        product.setCategory(productDTO.category());
+
+        Product savedProduct = productRepository.save(product);
+
+        return mapToDto(savedProduct);
+    }
+
+    public ProductDTO mapToDto(Product product) {
+        return new ProductDTO(product.getId(), product.getName(), product.getPrice(), product.getCategory());
     }
 
 }

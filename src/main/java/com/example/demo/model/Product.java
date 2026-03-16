@@ -25,7 +25,9 @@ public class Product {
 
     // Floating-point numbers (like Double in Java) use binary approximations to represent decimal fractions.
     // This leads to the infamous "vanishing cent" problem.
+    //
     //  Type            How it stores 0.10+0.20                 Result
+    //  ----            -----------------------                 ------
     //  DOUBLE          0.100000001 + 0.200000004               0.300000005
     //  DECIMAL         Exactly 0.10 + Exactly 0.20             0.30
 
